@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Alignment Tracker | Parv Sharma</title>
+<meta name="description" content="Measure how many suppliers are on track for net zero under the SBTi Net-Zero Standard V2, straight from an accounts payable export.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+
+<main>
+<div class="wrap case-head">
+  <div class="eyebrow">Featured project · Scope 3 and supplier engagement</div>
+  <h1>Supplier Alignment Tracker</h1>
+  <p class="lede">Which of your suppliers are actually on track for net zero? This tool answers that from a standard accounts payable export, and shows its working at every step so the answer stands up to an assurance review.</p>
+  <div class="meta-row">
+    <div><b>Built</b>Solo, December 2026</div>
+    <div><b>Stack</b>Python, pandas, rapidfuzz, pydantic, JavaScript</div>
+    <div><b>Data</b>SBTi Target Dashboard (16,335 companies), US EPA supply chain factors</div>
+    <div><b>Code</b><a href="https://github.com/parv-develops/supplier-alignment-tracker">GitHub repository</a></div>
+  </div>
+  <p class="note" style="margin-top:28px">The demo company, Northwall Digital Ltd, is fictional and its invoice amounts are invented. The supplier target data is real, from the Science Based Targets initiative, retrieved 20 December 2026.</p>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>Why this matters now</h2>
+  <p>In June 2026 the SBTi published version 2 of its Corporate Net-Zero Standard. It adds a <b>supplier alignment target</b>: the share of your tier 1 suppliers that are actively transitioning to net zero, measured by spend, revenue or emissions. The example milestone is 70% by 2035 for companies in advanced economies, and validations under V2 open on 1 February 2027.</p>
+  <p>The answer sits in three places that don't talk to each other. The accounts payable ledger holds the same supplier under five spellings. The SBTi data lists parent groups, not the Irish subsidiary that invoices you. And suppliers outside the SBTi can still count if their own targets pass the test. Doing this by hand for a few hundred suppliers takes weeks and leaves no audit trail.</p>
+  <p>At Scope 3 Peer Group I researched supplier engagement and emissions data quality for a peer group representing more than 3,000 organisations. This is the tool I wanted to exist while doing that work.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Clean</b>Schema checks, duplicate lines removed, credit notes netted, currencies converted at ECB 2025 averages.</li>
+    <li><b>Group names</b>"AWS EMEA SARL" and "Amazon Web Services EMEA" become one supplier. Borderline pairs go to a review queue.</li>
+    <li><b>Estimate Scope 3</b>Spend-based, mapped to GHG Protocol categories. Electricity is left out because it belongs in Scope 2.</li>
+    <li><b>Match targets</b>Each supplier is matched to 16,335 companies in the SBTi data. Parent-group links sit in a table a reviewer can challenge.</li>
+    <li><b>Test against V2</b>Five statuses, from aligned at 1.5°C to evidence needed, each with its reason.</li>
+    <li><b>Rank and report</b>An engagement list ordered by emissions, plus an audit workbook with full lineage.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it found for Northwall Digital</h2>
+  <p class="muted">FY2025 accounts payable, 461 lines, 50 suppliers after grouping, €15.5m of Scope 3 spend.</p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h3>Estimated Scope 3 by supplier status</h3>
+    <p class="muted small">Spend-based tCO2e. Share of the total in each status.</p>
+    <div id="stack"></div>
+    <div class="legend" id="legend1"></div>
+  </div>
+
+  <div class="panel">
+    <h3>The 15 suppliers carrying the most emissions</h3>
+    <p class="muted small">Spend-based tCO2e, FY2025. Hover a bar for spend, status and reason.</p>
+    <div class="legend" id="legend2"></div>
+    <div id="bars"></div>
+  </div>
+
+  <h3 style="margin-top:40px">What I would tell the Head of Sustainability</h3>
+  <div class="three">
+    <p><b>One supplier decides the number.</b> Amazon Web Services carries 21% of estimated Scope 3, and Amazon's SBTi commitment shows as removed. V2 doesn't require SBTi validation, so if Amazon's own targets pass the test, the aligned share rises from 54% to 75%, past the milestone. The first job is one evidence check, not fifty emails.</p>
+    <p><b>Business travel is the next gap.</b> Aer Lingus carries 11%. Its parent, IAG, isn't in the SBTi data, and the matcher's closest candidate was a different company, so it went to review instead of being counted. Lufthansa has a validated target, but at well-below 2°C rather than 1.5°C.</p>
+    <p><b>Ask small suppliers for little.</b> The small Irish suppliers carry 7.8% between them. For these, the right ask is VSME-level energy and emissions data, which is also what the CSRD value chain cap allows large reporters to request.</p>
+  </div>
+  <div class="panel">
+    <h3>Engagement list</h3>
+    <p class="muted small">Suppliers not yet aligned, ranked by the emissions they carry.</p>
+    <div class="table-wrap"><table id="engage"><thead><tr><th>Supplier</th><th>Status</th><th class="num">tCO2e</th><th class="num">Share</th><th>Next step</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Built to survive an audit</h2>
+  <p class="lede">Every number traces back to an invoice, a factor and a rule. Nothing is changed without being written down.</p>
+  <div class="kpis" id="dq"></div>
+  <div class="two">
+    <div class="panel" style="margin:0">
+      <h3>Review queue</h3>
+      <p class="muted small">Judgement calls the tool refused to make on its own.</p>
+      <div class="table-wrap"><table id="review"><thead><tr><th>Item</th><th>Why it needs a person</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>The audit workbook</h3>
+      <p class="small">Seven sheets: summary, suppliers, engagement list, line-level lineage (invoice to factor to tCO2e), issues log, review queue, and method and sources.</p>
+      <p><a class="btn" href="downloads/supplier_alignment_audit_workbook.xlsx" download>Download the workbook</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="try" class="no-print"><div class="wrap">
+  <h2>Try it with your own suppliers</h2>
+  <p class="lede">Upload a CSV with a <code>supplier</code> column and a <code>spend_eur</code> column. An optional <code>parent_group</code> column improves matching. It runs entirely in your browser, and nothing is uploaded anywhere.</p>
+  <div class="drop" id="drop">
+    <p><b>Drop a CSV here</b> or <label for="file" style="color:var(--accent);cursor:pointer;text-decoration:underline">choose a file</label></p>
+    <input id="file" type="file" accept=".csv,text/csv">
+    <p class="small muted">No file to hand? <a href="downloads/template.csv" download>Download an example</a> or <a href="#" id="runSample">run the example now</a>.</p>
+  </div>
+  <div id="userOut"></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Limits, and what I would build next</h2>
+  <ul>
+    <li><b>Spend-based factors are for screening.</b> They show where emissions probably sit, not what they are. US factors applied to Irish spend add error. Replace them with supplier-specific data for the top suppliers first.</li>
+    <li><b>SBTi data only covers what SBTi has validated.</b> Suppliers with credible targets of their own show as "evidence needed". The next build is an evidence checker that reads a supplier's published targets with an LLM, extracts scope, base year and ambition with quotes, and sends every verdict to a person to confirm.</li>
+    <li><b>Name matching is never perfect.</b> That's why there's a review queue, a parent-group table and match scores on every row.</li>
+  </ul>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="small">
+    <li><a href="https://sciencebasedtargets.org/target-dashboard">Science Based Targets initiative, Target Dashboard</a>, companies download, retrieved 20 Dec 2026. Data credited to SBTi as their website terms require.</li>
+    <li><a href="https://ditchcarbon.com/blog/sbti-net-zero-standard-v2-explanatory-guidance-scope-3">Summary of the SBTi Corporate Net-Zero Standard V2 explanatory guidance</a> (supplier alignment, 70% example milestone, validation from 1 Feb 2027).</li>
+    <li>US EPA, Supply Chain Greenhouse Gas Emission Factors v1.3.0 by NAICS, kg CO2e per 2022 USD with margins.</li>
+    <li>ECB 2025 average reference rates (USD 1.1300, GBP 0.85687 per euro). BLS CPI-U annual averages 2022 (292.655) and 2025 (321.943).</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Footprint Estimator | Parv Sharma</title>
+<meta name="description" content="What does a company's use of ChatGPT, Claude or Gemini cost in energy, carbon and water? A calculator with honest ranges.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 20px; }
+  @media (max-width: 560px) { .form > div { grid-column: auto !important; } }
+  .form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .form input, .form select { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  .mix { display: grid; grid-template-columns: 1fr 70px; gap: 8px 14px; align-items: center; font-size: 15px; }
+  .mix input[type=range] { width: 100%; accent-color: var(--accent); }
+  .mix output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+
+<main>
+<div class="wrap case-head">
+  <div class="eyebrow">Featured project · AI and carbon accounting</div>
+  <h1>AI Footprint Estimator</h1>
+  <p class="lede">What does a company's use of ChatGPT, Claude or Gemini actually cost in energy, carbon and water? A calculator that gives an honest range instead of a single made-up number, and tells you where the answer belongs in a GHG inventory.</p>
+  <div class="meta-row">
+    <div><b>Built</b>Solo, December 2026</div>
+    <div><b>Stack</b>Python, EcoLogits, JavaScript</div>
+    <div><b>Method</b>EcoLogits 0.12 (GenAI Impact), six current models, four grid locations</div>
+    <div><b>Code</b><a href="https://github.com/parv-develops/ai-footprint-estimator">GitHub repository</a></div>
+  </div>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>Why this matters now</h2>
+  <p>Data centres used 23% of Ireland's metered electricity in 2025, up from 5% in 2015 (<a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">CSO</a>). Boards and staff now ask sustainability teams what their own AI rollout adds, and some Dublin sustainability job ads already list "AI usage and environmental impact" as a duty.</p>
+  <p>The honest answer is a range. Closed model providers don't publish model sizes, so any estimate carries real uncertainty. This tool uses EcoLogits, an open-source method from the non-profit GenAI Impact, which estimates energy from model size, response length, data centre efficiency and the local grid. It also counts the embodied emissions of the hardware.</p>
+</div></section>
+
+<section class="no-print"><div class="wrap">
+  <h2>Estimate your organisation's footprint</h2>
+  <div class="panel">
+    <div class="form">
+      <div><label for="users">People using AI tools</label><input id="users" type="number" min="1" value="300"></div>
+      <div><label for="rpd">Responses per person a day</label><input id="rpd" type="number" min="0" value="20"></div>
+      <div><label for="tok">Average response length (tokens)</label>
+        <select id="tok"><option value="150">Short answer (~150)</option><option value="400" selected>Typical chat (~400)</option><option value="1000">Long document (~1,000)</option><option value="1500">Coding agent step (~1,500)</option><option value="4000">Very long (~4,000)</option></select></div>
+      <div><label for="days">Working days per year</label><input id="days" type="number" min="1" max="366" value="220"></div>
+      <div style="grid-column: span 2">
+        <label for="zone">Where the data centre runs</label><select id="zone"></select></div>
+    </div>
+    <h3 style="margin-top:26px;font-size:18px">Model mix</h3>
+    <p class="small muted">Share of responses by model. Shares are rescaled to 100%.</p>
+    <div class="mix" id="mix"></div>
+  </div>
+  <div class="kpis" id="out"></div>
+  <p class="small muted" id="outNote"></p>
+
+  <div class="panel">
+    <h3>Same usage, different model</h3>
+    <p class="muted small">Annual tCO2e if every response went to one model, with your inputs and location. The dot is the midpoint and the whisker spans the low to high estimate.</p>
+    <div id="models"></div>
+  </div>
+  <div class="panel">
+    <h3>Same usage, different grid</h3>
+    <p class="muted small">Moving to a cleaner grid cuts carbon but can raise water use, because hydro and cooling water are counted.</p>
+    <div class="table-wrap"><table id="zones"><thead><tr><th>Location</th><th class="num">tCO2e per year</th><th class="num">Water, m³ per year</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Worked example: Northwall Digital</h2>
+  <p class="muted">The same fictional Dublin software company as my <a href="../supplier-alignment-tracker/">Supplier Alignment Tracker</a>. The usage numbers are my assumptions, chosen to be plausible, not measurements.</p>
+  <div class="table-wrap panel"><table>
+    <thead><tr><th>Use</th><th>Assumptions</th><th class="num">MWh per year</th><th class="num">tCO2e per year</th><th class="num">Water, m³</th></tr></thead>
+    <tbody>
+      <tr><td>Everyday assistant</td><td class="small">300 staff, 20 responses a day, ~400 tokens, mostly GPT-5.4 and Claude Sonnet 5.5</td><td class="num">0.9 to 1.6</td><td class="num">0.4 to 0.7</td><td class="num">3 to 6</td></tr>
+      <tr><td>Coding agents</td><td class="small">80 engineers, 150 agent steps a day, ~1,500 tokens each</td><td class="num">5.0 to 8.2</td><td class="num">2.1 to 3.3</td><td class="num">17 to 31</td></tr>
+    </tbody></table></div>
+  <div class="three">
+    <p><b>It's small next to the supply chain.</b> About 2.4 to 3.9 tCO2e a year, roughly 0.1% to 0.2% of the 1,887 tCO2e of spend-based Scope 3 the tracker estimated for the same company. Worth disclosing, not worth leading with.</p>
+    <p><b>Agents are the growth story.</b> 80 engineers using coding agents produce about five times the footprint of 300 people chatting. Token volume is the number to track each quarter, not seat count.</p>
+    <p><b>Methods disagree, so show the range.</b> Google reports 0.24 Wh for a median Gemini text prompt (<a href="https://arxiv.org/abs/2508.15734">Elsworth et al., 2025</a>). EcoLogits gives 1.7 to 3.2 Wh for a 500-token Gemini 3.5 Flash answer. They measure different things, which is why a disclosure should state the method and a range.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Where it goes in a GHG inventory</h2>
+  <ul>
+    <li><b>AI bought as a service</b> (ChatGPT Enterprise, Copilot, API calls) is a purchased service, so it belongs in Scope 3 Category 1. Use provider-specific data when the provider publishes it, and this estimate when they don't.</li>
+    <li><b>Models you host on your own cloud account</b> sit inside your cloud spend, also Category 1, where cloud provider carbon reports apply.</li>
+    <li><b>Models on your own servers</b> use electricity you buy, so they fall under Scope 2.</li>
+  </ul>
+  <h2 style="margin-top:36px">Limits</h2>
+  <ul>
+    <li>Model sizes for closed models are estimates, which is where most of the range comes from.</li>
+    <li>Input tokens and prompt caching are not modelled yet by EcoLogits, so long-context use is likely under-counted.</li>
+    <li>Training emissions are not included. EcoLogits covers inference and the embodied share of the hardware.</li>
+  </ul>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="small">
+    <li><a href="https://ecologits.ai">EcoLogits</a>, GenAI Impact, version 0.12.0, model and electricity mix data as shipped.</li>
+    <li><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">CSO, Data Centres Metered Electricity Consumption 2025</a>.</li>
+    <li><a href="https://arxiv.org/abs/2508.15734">Elsworth et al., Measuring the environmental impact of delivering AI at Google Scale</a>, August 2025.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

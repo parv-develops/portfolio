@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parv Sharma | Sustainability data and carbon accounting</title>
+<meta name="description" content="Sustainability analyst in Dublin. Working tools for Scope 3, supplier engagement, product carbon footprints and the footprint of AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); max-width: 900px; }
+  .mini-bar { display: flex; gap: 2px; height: 22px; margin: 14px 0 8px; position: relative; }
+  .mini-bar span { display: block; height: 100%; }
+  .mini-bar span:first-child { border-radius: 4px 0 0 4px; }
+  .mini-bar span:last-child { border-radius: 0 4px 4px 0; }
+  .mini-bar .target { position: absolute; left: 70%; top: -6px; bottom: -6px; width: 2px; background: var(--ink); }
+  .shot .big { font-family: var(--serif); font-size: 44px; font-weight: 600; line-height: 1; }
+  .shot .cap { font-size: 14px; color: var(--ink-2); }
+  .card a.more { font-weight: 600; text-decoration: none; }
+  .card a.more:hover { text-decoration: underline; }
+  #work .grid, .mini { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 820px) { #work .grid, .mini { grid-template-columns: 1fr; } }
+  .about-list { padding-left: 18px; }
+  .about-list li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="./">Parv Sharma</a>
+  <nav class="nav"><a href="#work">Work</a><a href="#about">About</a><a class="btn" href="#contact">Get in touch</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Sustainability data and carbon accounting · Dublin</div>
+  <h1>I build the tools sustainability teams wish they already had.</h1>
+  <p class="lede">I'm Parv, a sustainability analyst with an MSc in Responsible Business and Sustainability from Trinity College Dublin and a background in data analytics and AI automation. Each project below is a working tool built on real data, with the method written out so it can stand up to an audit.</p>
+  <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  <div class="facts">
+    <span><b>Scope 3</b> and supplier engagement</span>
+    <span><b>GHG Protocol</b>, ISO 14064, ISO 14067</span>
+    <span><b>Python</b>, SQL, Excel, Power BI</span>
+    <span><b>EU rules</b>: CSRD, EUDR, CBAM, SFDR</span>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Featured work</h2>
+  <div class="grid">
+
+    <article class="card feature">
+      <div>
+        <div class="tag">Flagship · Scope 3 and supplier engagement</div>
+        <h3 style="font-size:30px;margin:8px 0 12px">Supplier Alignment Tracker</h3>
+        <p>The SBTi Net-Zero Standard V2 asks companies what share of their tier 1 suppliers are actively transitioning to net zero. This tool answers it from a raw accounts payable export: it cleans the ledger, resolves supplier names to their parent groups, matches them against 16,335 companies in the SBTi Target Dashboard, estimates spend-based emissions and ranks who to engage first.</p>
+        <div class="chips" style="margin:16px 0">
+          <span class="chip">Python</span><span class="chip">Entity resolution</span><span class="chip">SBTi V2</span><span class="chip">Audit trail</span><span class="chip">Runs in the browser</span>
+        </div>
+        <a class="more" href="projects/supplier-alignment-tracker/">Read the case study and try it with your own suppliers →</a>
+      </div>
+      <div class="shot" aria-label="Share of estimated supplier emissions by target status, demo company">
+        <div class="big">54%</div>
+        <div class="cap">of a fictional Dublin company's supplier emissions sit with aligned suppliers. The V2 example milestone is 70% by 2035.</div>
+        <div class="mini-bar" role="img" aria-label="Aligned 54.1%, check ambition 3.4%, committed only 0.3%, commitment removed 21.5%, evidence needed 20.7%. Target line at 70%.">
+          <span style="width:54.07%;background:var(--st-good)" title="Aligned 54.1%"></span>
+          <span style="width:3.40%;background:var(--st-warn)" title="Check ambition 3.4%"></span>
+          <span style="width:0.32%;background:var(--st-serious)" title="Committed only 0.3%"></span>
+          <span style="width:21.46%;background:var(--st-critical)" title="Commitment removed 21.5%"></span>
+          <span style="width:20.74%;background:var(--st-unknown)" title="Evidence needed 20.7%"></span>
+          <i class="target" title="70% milestone"></i>
+        </div>
+        <div class="legend">
+          <span class="status s-good"><i></i>Aligned</span>
+          <span class="status s-warn"><i></i>Check ambition</span>
+          <span class="status s-serious"><i></i>Committed only</span>
+          <span class="status s-critical"><i></i>Commitment removed</span>
+          <span class="status s-unknown"><i></i>Evidence needed</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="tag">AI and carbon accounting</div>
+      <h3>AI Footprint Estimator</h3>
+      <p>What a company's use of ChatGPT, Claude or Gemini costs in energy, carbon and water, given as an honest range across six current models and four grids, with guidance on where it sits in a GHG inventory.</p>
+      <div class="chips"><span class="chip">EcoLogits</span><span class="chip">Python</span><span class="chip">JavaScript</span></div>
+      <a class="more" href="projects/ai-footprint-estimator/">Open the calculator →</a>
+    </article>
+
+    <article class="card">
+      <div class="tag">Product carbon footprint</div>
+      <h3>MX Master 4 footprint and component swap tool</h3>
+      <p>A product carbon footprint of the Logitech MX Master 4 mouse, with a tool that shows how swapping individual components changes the total.</p>
+      <div class="chips"><span class="chip">PCF</span><span class="chip">ISO 14067</span><span class="chip">Design for sustainability</span></div>
+      <a class="more" href="projects/mx-master-4-pcf/">Read the case study →</a>
+    </article>
+
+    <article class="card">
+      <div class="tag">Corporate GHG inventories</div>
+      <h3>Pharma Scope 1, 2 and 3 inventories</h3>
+      <p>Scope 1, 2 and 3 data for Novartis, Novo Nordisk and Sanofi, collected and validated to the GHG Protocol and ISO 14064, with location-based and market-based Scope 2 and 20% and 40% net-zero pathways in a source-cited Excel model.</p>
+      <div class="chips"><span class="chip">GHG Protocol</span><span class="chip">ISO 14064</span><span class="chip">Transition pathways</span></div>
+      <a class="more" href="projects/pharma-ghg-inventories/">Read the case study →</a>
+    </article>
+
+    <article class="card">
+      <div class="tag">Regulatory compliance · Co-founder</div>
+      <h3>Vera</h3>
+      <p>A platform that tracks EUDR, CBAM, PPWR, ESPR, CSRD, SFDR, the EU Taxonomy and the Digital Product Passport, and shows a company where its products or disclosures fall short. Built with Jack Brady for the CHARM-EU Ideathon, April 2026.</p>
+      <div class="chips"><span class="chip">EU regulation</span><span class="chip">Product compliance</span><span class="chip">AI</span></div>
+      <a class="more" href="https://veraaai.netlify.app">Visit Vera →</a>
+    </article>
+
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>More work</h2>
+  <div class="mini">
+    <article class="card">
+      <div class="tag">Data pipeline · Co-founder</div>
+      <h3>Mesengenic AI</h3>
+      <p>Co-founded with Oluwatobi Baruwa, who leads the science. I built the data pipeline and the analytics dashboard on top of it.</p>
+      <a class="more" href="projects/mesengenic-ai/">See my part →</a>
+    </article>
+    <article class="card">
+      <div class="tag">MSc capstone · Stonehouse Marketing</div>
+      <h3>Product carbon footprint explorer</h3>
+      <p>Product carbon footprints to ISO 14067 for Stonehouse Marketing, with a slider tool and a clear line between a PCF, an EPD and a full LCA.</p>
+      <a class="more" href="projects/stonehouse-pcf/">Read the case study →</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap two">
+  <div>
+    <h2>About</h2>
+    <p>I started in electrical and electronics engineering, moved into data analytics, and now work in sustainability. The thread through all of it is taking a messy process, finding the root cause and rebuilding it so the numbers can be trusted.</p>
+    <p>As a data analyst at Amarya Business Consultancy I led a team of 5 on reporting for HDFC ERGO, found the root cause of a recurring error and redesigned the process around it, cutting manual steps by 43%. At Scope 3 Peer Group I researched supplier engagement and emissions data quality, and built decision-support tools for a peer group representing more than 3,000 organisations. Through Sivya I build AI automation for small businesses.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:8px">Education</h3>
+    <ul class="about-list">
+      <li>MSc Responsible Business and Sustainability, Trinity College Dublin, 2026</li>
+      <li>B.Tech Electrical and Electronics Engineering, First Class Honours, JSSATE, 2023</li>
+    </ul>
+    <h3>Certifications</h3>
+    <ul class="about-list">
+      <li>ISO 14001 Lead Auditor, CQI and IRCA, 2026</li>
+      <li>GHG Protocol Corporate Standard, WBCSD/WRI, 2026</li>
+      <li>ESG and Sustainable Investing, CFA Institute, 2026</li>
+      <li>Generative AI with LLMs, DeepLearning.AI, 2026</li>
+    </ul>
+    <h3>Recognition</h3>
+    <ul class="about-list">
+      <li>1st Place, Dogpatch Labs x Daytona Hackathon, 2026</li>
+      <li>Climate Ambassador, An Taisce</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap narrow">
+  <h2>Get in touch</h2>
+  <p class="lede">I'm based in Dublin and looking to join a sustainability team in Ireland. If any of this is useful to your team, I'd be glad to hear from you.</p>
+  <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+    <a class="btn" href="https://www.linkedin.com/in/parv-sharma23">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/parv-develops">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span>Supplier target data: <a href="https://sciencebasedtargets.org/target-dashboard">Science Based Targets initiative</a></span>
+</div></footer>
+</body>
+</html>
