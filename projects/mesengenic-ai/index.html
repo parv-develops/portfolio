@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesengenic AI | Parv Sharma</title>
+<meta name="description" content="How I engineered a protein discovery model into a working system with decision metrics a non-specialist can use.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; margin: 10px 0; }
+  .ctl label { font-weight: 600; font-size: 15px; }
+  .ctl output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .bars text { font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+<main>
+
+<div class="wrap case-head">
+  <div class="eyebrow">More work · AI product build · Co-founder</div>
+  <h1>Mesengenic AI: turning a protein model into decisions</h1>
+  <p class="lede">Mesengenic reads the evolutionary history of a protein family and points to promising drug candidates nobody has tested yet. My co-founder Oluwatobi Baruwa designed the science. I engineered it into a working system, and built the command centre that turns model output into numbers a non-specialist can act on.</p>
+  <div class="meta-row">
+    <div><b>Built</b>With Oluwatobi Baruwa, 2026</div>
+    <div><b>My part</b>Training and screening pipelines, synthesis routing, Terminal V</div>
+    <div><b>Stack</b>Python, PyTorch, FastAPI, ESMFold, OpenMM, Daytona, React</div>
+    <div><b>Links</b><a href="https://mesengenicai.lovable.app">Prototype</a> · <a href="https://github.com/parv-develops/Mesengenic-AI">Code</a></div>
+  </div>
+  <p class="note" style="margin-top:28px"><b>1st place, Give(a)Go x Daytona Hackathon</b>, Dublin, March 2026. Also a finalist with a working prototype at the Advance Health MedTech Idea Hackathon, Ireland's first student-led healthtech hackathon.</p>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>The problem</h2>
+  <p>Finding a viable protein variant usually means months of lab screening, much of it on candidates that were never going to work. A model can narrow the search, but its raw output is latent coordinates and probabilities that a lab manager or investor cannot use to decide where to spend money.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Ingest</b>Live public data from UniProt, Pfam, MaveDB and the Protein Data Bank. No patient data.</li>
+    <li><b>Learn</b>A variational autoencoder, designed by Oluwatobi, trained on 10,129 real evolutionary sequences to learn which variants nature treats as viable.</li>
+    <li><b>Generate and filter</b>The model proposes candidates in the gaps evolution never explored, and a plausibility filter (Radar) removes weak ones.</li>
+    <li><b>Check the physics</b>Structure prediction with ESMFold and physics simulation with OpenMM on cloud GPUs.</li>
+    <li><b>Run in parallel</b>For the hackathon I moved each candidate into its own Daytona sandbox, so screening runs side by side in isolated environments instead of one after another.</li>
+    <li><b>Decide</b>Results flow back to Terminal V, the command centre I built, with a ranked shortlist and routing to a synthesis partner.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What the prototype showed</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">17</div><div class="l">candidate regions no lab has tested</div></div>
+    <div class="kpi"><div class="v">3 min 47 s</div><div class="l">for the full pipeline, against months of lab iteration</div></div>
+    <div class="kpi"><div class="v">$0.14</div><div class="l">to screen a candidate in the cloud, against about $4,500 for a wet-lab assay</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">structural data given, yet the model located the active site from evolution alone</div></div>
+  </div>
+  <div class="three">
+    <p><b>Model output into decision metrics.</b> I translated the maths into five measures a non-specialist can read: an Evolutionary Viability Score out of 100, a Novelty Index, freedom-to-operate confidence, a synthesis readiness grade and capital saved.</p>
+    <p><b>Progressive disclosure.</b> Terminal V shows business metrics first, analytical cards second and raw data last, so each reader stops at the level they need.</p>
+    <p><b>Decision support, not autopilot.</b> The model ranks and filters candidates before any lab spend. The scientist still decides.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Why it belongs in a sustainability portfolio</h2>
+  <p>The skill is the same one sustainability teams need every day: take a complex model, build the data pipeline behind it, and present the result so a decision-maker can act with confidence. It also cuts waste at the source, with fewer failed experiments and less reagent and lab energy spent on dead ends.</p>
+  <h2 style="margin-top:36px">Status and limits</h2>
+  <ul>
+    <li>A working prototype, not a production system. The next step is experimental validation, ranking predictions against deep mutational scanning data in MaveDB.</li>
+    <li>The cost and time comparisons are for screening a candidate, not for bringing a drug to market.</li>
+    <li>The scientific concept and the model design are Oluwatobi Baruwa's. My contribution is the engineering and the product.</li>
+  </ul>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+const tip = $("#tip");
+function showTip(e, h) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const fmt = (v, d = 1) => v.toLocaleString("en-IE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+</script>
+</body>
+</html>

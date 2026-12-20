@@ -7,6 +7,7 @@ Source for my portfolio site: working tools for Scope 3, supplier engagement, pr
 - [Designing for a Grade: MX Master 4](projects/mx-master-4-repairability/)
 - [Carbon baseline for an Irish pharma distributor](projects/pharma-carbon-baseline/)
 - [Stonehouse product and packaging footprint](projects/stonehouse-pcf/)
+- [Mesengenic AI](projects/mesengenic-ai/)
 
 Live at https://parvsharmaportfolio.netlify.app
 
