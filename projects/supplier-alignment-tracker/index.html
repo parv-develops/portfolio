@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/site.css">
+<style>.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.tldr div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.tldr b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.tldr p{margin:0;font-size:15.5px}.tldr-cta{margin-top:16px}@media(max-width:820px){.tldr{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -28,6 +29,8 @@
     <div><b>Code</b><a href="https://github.com/parv-develops/supplier-alignment-tracker">GitHub repository</a></div>
   </div>
   <p class="note" style="margin-top:28px">The demo company, Northwall Digital Ltd, is fictional and its invoice amounts are invented. The supplier target data is real, from the Science Based Targets initiative, retrieved 20 December 2026.</p>
+  <div class="tldr"><div><b>The problem</b><p>Companies must now show how many of their suppliers are cutting emissions, and the data sits in messy invoice systems.</p></div><div><b>What I did</b><p>Built a tool that cleans a supplier spend list, checks every supplier against 16,335 companies with science-based targets, and ranks who to talk to.</p></div><div><b>The result</b><p>For the example company, 54% of supplier emissions were on track. One supplier, Amazon Web Services, decides whether the 70% goal is met.</p></div></div>
+  <p class="tldr-cta"><a class="btn" href="https://supplier-alignment-tracker.netlify.app">Open the live tool</a></p>
 </div>
 
 <section><div class="wrap narrow">

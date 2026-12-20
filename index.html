@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parv Sharma | Sustainability Analyst</title>
-<meta name="description" content="Parv Sharma, sustainability analyst in Dublin. Carbon accounting, Scope 3 and supplier data, with working tools built in Python and JavaScript.">
-<meta property="og:title" content="Parv Sharma | Sustainability Analyst">
-<meta property="og:description" content="Carbon accounting, Scope 3 and supplier data, with working tools built in Python and JavaScript.">
+<title>Parv Sharma | Sustainability, carbon and data</title>
+<meta name="description" content="Parv Sharma, Dublin. Sustainability, carbon and data: projects on supplier emissions, AI footprints, product repairability and more.">
+<meta property="og:title" content="Parv Sharma | Sustainability, carbon and data">
+<meta property="og:description" content="I help businesses understand their environmental impact, and make it simple enough to act on.">
 <meta property="og:image" content="https://parvsharmaportfolio.netlify.app/assets/img/og.jpg">
 <meta property="og:url" content="https://parvsharmaportfolio.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,6 +70,11 @@
   .tile.vera { background: linear-gradient(135deg, #1f3b70, #3d6fb5); }
   .tile.mes { background: radial-gradient(circle at 30% 30%, #6f4cd6, #1b1340 75%); }
 
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: -64px 0 96px; }
+  .highlights div { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .highlights b { display: block; color: var(--head); font-size: 20px; font-weight: 700; white-space: nowrap; }
+  .highlights span { font-size: 12.5px; line-height: 1.4; display: block; margin-top: 4px; }
+  @media (max-width: 600px) { .highlights { grid-template-columns: 1fr 1fr; margin: -32px 0 64px; } }
   .sub { color: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin: 48px 0 16px; }
 
   .job { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 20px; margin: 0 -20px 8px; border-radius: 12px; border: 1px solid transparent; transition: background .15s, border-color .15s; }
@@ -114,8 +119,8 @@
   <header class="side">
     <div>
       <h1><a href="./">Parv Sharma</a></h1>
-      <p class="role">Sustainability Analyst</p>
-      <p class="line">Carbon accounting, Scope 3 and supplier data, with tools I build in Python and JavaScript.</p>
+      <p class="role">Sustainability, carbon and data</p>
+      <p class="line">I help businesses understand their environmental impact, and make it simple enough to act on.</p>
       <div class="where"><i></i>Dublin, Ireland</div>
       <nav aria-label="Sections">
         <ul class="toc">
@@ -136,10 +141,18 @@
   <main>
     <section id="about">
       <h2 class="label">About</h2>
-      <p>I'm a sustainability analyst with a first class MSc in Responsible Business and Sustainability from <b>Trinity College Dublin</b>. I started in electrical and electronics engineering, moved into data analytics, and now work on the part of sustainability where the numbers have to hold up: carbon footprints, Scope 3 and supplier data.</p>
-      <p>Most recently I was a sustainability consulting intern at <b>Scope 3 Peer Group</b>, researching how companies engage suppliers on emissions data. Before that I spent 18 months as a data analyst at <b>Amarya Business Consultancy</b>, where I led a team of 5 and redesigned a reporting process to cut manual steps by 43%.</p>
-      <p>The projects below are working tools, each with the method written out. I'm looking to join a sustainability team in Ireland.</p>
+      <p>I'm Parv. I trained as an electrical engineer, spent 18 months working as a data analyst, and then did a master's in sustainability at <b>Trinity College Dublin</b>, graduating with first class honours.</p>
+      <p>The common thread is that I like getting to the bottom of things. In my analyst job, one report kept going wrong. I traced the problem back to its cause and rebuilt the process around it, and the manual work dropped by 43%.</p>
+      <p>Sustainability is full of problems like that. The data is messy, the rules keep changing, and people still need a clear answer. That is the part I enjoy most: turning something complicated into something a person can actually make a decision with.</p>
+      <p>Most recently, at <b>Scope 3 Peer Group</b>, I worked on how large companies can get their suppliers to share emissions data. Below are a few things I've made.</p>
     </section>
+
+    <div class="highlights">
+      <div><b>1:1</b><span>MSc, Trinity College Dublin</span></div>
+      <div><b>1st</b><span>place, Give(a)Go x Daytona Hackathon</span></div>
+      <div><b>ISO 14001</b><span>Lead Auditor</span></div>
+      <div><b>7</b><span>projects with live tools or reports</span></div>
+    </div>
 
     <section id="work">
       <h2 class="label">Work</h2>
@@ -147,10 +160,10 @@
       <article class="proj">
         <div class="thumb"><img src="assets/img/thumbs/supplier-alignment-tracker.jpg" alt="Supplier Alignment Tracker dashboard showing suppliers by target status" loading="lazy"></div>
         <div>
-          <div class="kicker">Scope 3 · Supplier engagement</div>
+          <div class="kicker">Supplier emissions</div>
           <h3><a href="projects/supplier-alignment-tracker/">Supplier Alignment Tracker<span class="arrow">↗</span></a></h3>
-          <p>Measures the new SBTi V2 supplier target straight from an accounts payable export: cleans the ledger, groups suppliers, matches them against 16,335 companies in the SBTi dashboard and ranks who to engage first.</p>
-          <span class="stat">54% of supplier emissions aligned, against a 70% milestone</span>
+          <p>Big companies now have to show how many of their suppliers are serious about cutting emissions. Upload a supplier list and this tool shows, in seconds, who is on track and who to talk to first.</p>
+          <span class="stat">In the example, one supplier decides whether the goal is met</span>
           <div class="links"><a href="https://supplier-alignment-tracker.netlify.app">Open the tool</a><a href="projects/supplier-alignment-tracker/">Case study</a><a href="https://github.com/parv-develops/supplier-alignment-tracker">Code</a></div>
           <ul class="tags"><li>Python</li><li>SBTi V2</li><li>Entity resolution</li><li>Audit trail</li></ul>
         </div>
@@ -159,10 +172,10 @@
       <article class="proj">
         <div class="thumb"><img src="assets/img/thumbs/ai-footprint-estimator.jpg" alt="AI Footprint Estimator results by model" loading="lazy"></div>
         <div>
-          <div class="kicker">AI · Carbon accounting</div>
+          <div class="kicker">AI and the environment</div>
           <h3><a href="projects/ai-footprint-estimator/">AI Footprint Estimator<span class="arrow">↗</span></a></h3>
-          <p>What a company's use of ChatGPT, Claude or Gemini costs in energy, carbon and water, as an honest range across six models and four grids, and where it sits in a GHG inventory.</p>
-          <span class="stat">Coding agents carry about 5x the footprint of everyday chat</span>
+          <p>Everyone uses AI at work now, but few know what it costs the planet. Answer three questions and see the carbon, electricity and water of your company's AI use.</p>
+          <span class="stat">The model you choose can change the footprint many times over</span>
           <div class="links"><a href="https://ai-footprint-estimator.netlify.app">Open the tool</a><a href="projects/ai-footprint-estimator/">Case study</a><a href="https://github.com/parv-develops/ai-footprint-estimator">Code</a></div>
           <ul class="tags"><li>EcoLogits</li><li>Python</li><li>JavaScript</li></ul>
         </div>
@@ -171,10 +184,10 @@
       <article class="proj">
         <div class="thumb"><img src="assets/img/thumbs/mx-master-4-repairability.jpg" alt="Repairability score by criterion for the MX Master 4" loading="lazy"></div>
         <div>
-          <div class="kicker">Product sustainability · EU ecodesign</div>
+          <div class="kicker">Product design and EU rules</div>
           <h3><a href="projects/mx-master-4-repairability/">Designing for a Grade: MX Master 4<span class="arrow">↗</span></a></h3>
-          <p>How the 2027 EU repairability score would grade Logitech's flagship mouse, why the answer depends on which parts the law names, and a carbon rule for when a spare part is worth stocking.</p>
-          <span class="stat">6.9 or 4.4 out of 10, same product</span>
+          <p>From 2027 the EU plans to give electronics a repair score. I scored Logitech's flagship mouse and found its grade could swing from 6.9 to 4.4 because of one decision in the law, not because of how it's built.</p>
+          <span class="stat">The fix: sell one part as a spare</span>
           <div class="links"><a href="projects/mx-master-4-repairability/">Read the case study</a><a href="projects/mx-master-4-repairability/downloads/Parv_Sharma_MX_Master_4_case_study.pdf">Full report (PDF)</a></div>
           <ul class="tags"><li>ESPR</li><li>Battery Regulation</li><li>ISO 14067</li></ul>
         </div>
@@ -183,10 +196,10 @@
       <article class="proj">
         <div class="thumb"><img src="assets/img/thumbs/pharma-carbon-baseline.jpg" alt="Emissions scenario chart for a pharma distributor" loading="lazy"></div>
         <div>
-          <div class="kicker">Corporate carbon baseline</div>
+          <div class="kicker">Company carbon footprint</div>
           <h3><a href="projects/pharma-carbon-baseline/">Carbon baseline for an Irish pharma distributor<span class="arrow">↗</span></a></h3>
-          <p>An investor-facing Scope 3 baseline built from Novartis, Novo Nordisk and Sanofi's published product footprints and SEAI factors, with a scenario tool for growth and fleet electrification.</p>
-          <span class="stat">Field travel is 55% of the baseline</span>
+          <p>A carbon footprint for a medicines distributor, built from Novartis, Novo Nordisk and Sanofi's own published data. The surprise: sales reps driving between customers mattered more than the medicines.</p>
+          <span class="stat">Driving was 55% of the total</span>
           <div class="links"><a href="projects/pharma-carbon-baseline/">Run a scenario</a><a href="projects/pharma-carbon-baseline/downloads/pharma_distributor_carbon_model.xlsx">Excel model</a></div>
           <ul class="tags"><li>GHG Protocol</li><li>Scope 3</li><li>Excel</li></ul>
         </div>
@@ -195,9 +208,9 @@
       <article class="proj">
         <div class="thumb"><div class="tile vera"><div><b>VERA</b>EUDR · CBAM · PPWR<br>ESPR · CSRD · SFDR</div></div></div>
         <div>
-          <div class="kicker">Regulatory compliance · Co-founder</div>
+          <div class="kicker">EU rules · Co-founder</div>
           <h3><a href="https://vera-phi-eight.vercel.app">Vera<span class="arrow">↗</span></a></h3>
-          <p>A platform that tracks eight EU sustainability rules, from EUDR and CBAM to the Digital Product Passport, and shows a company where its products or disclosures fall short. Built with Jack Brady for the CHARM-EU Ideathon.</p>
+          <p>EU sustainability rules are hard to keep up with. Vera checks a company against eight of them and shows where it falls short. Built with Jack Brady for the CHARM-EU Ideathon.</p>
           <div class="links"><a href="https://vera-phi-eight.vercel.app">Visit Vera</a></div>
           <ul class="tags"><li>EU regulation</li><li>Product compliance</li><li>AI</li></ul>
         </div>
@@ -208,9 +221,9 @@
       <article class="proj">
         <div class="thumb"><img src="assets/img/thumbs/stonehouse-pcf.jpg" alt="Packaging emissions by material for Stonehouse" loading="lazy"></div>
         <div>
-          <div class="kicker">MSc capstone · Stonehouse Marketing</div>
+          <div class="kicker">Real client project</div>
           <h3><a href="projects/stonehouse-pcf/">Product and packaging footprint for an Irish wholesaler<span class="arrow">↗</span></a></h3>
-          <p>With Tsai-Yuh Lin: packaging emissions for 68 own-brand products and footprints for 15, validated against the company's REPAK returns and built into a live platform.</p>
+          <p>For Stonehouse, an Irish food and household wholesaler, my teammate Tsai-Yuh Lin and I worked out the carbon footprint of their own-brand products and packaging, and checked it against their real recycling returns.</p>
           <div class="links"><a href="projects/stonehouse-pcf/">Read the case study</a><a href="https://stonehousecarbonplatform.netlify.app/">Live platform</a></div>
           <ul class="tags"><li>ISO 14067</li><li>DEFRA</li><li>EXIOBASE</li></ul>
         </div>
@@ -219,9 +232,9 @@
       <article class="proj">
         <div class="thumb"><div class="tile mes"><div><b>Mesengenic AI</b>1st place<br>Give(a)Go x Daytona</div></div></div>
         <div>
-          <div class="kicker">AI product build · Co-founder</div>
+          <div class="kicker">AI product · Co-founder</div>
           <h3><a href="projects/mesengenic-ai/">Mesengenic AI<span class="arrow">↗</span></a></h3>
-          <p>A protein discovery model designed by my co-founder Oluwatobi Baruwa. I engineered the pipelines and the command centre that turns model output into decision metrics.</p>
+          <p>An AI model that suggests new drug candidates. My co-founder Oluwatobi Baruwa designed the science; I built the system around it and a dashboard that explains the results in plain numbers. Won first place at a Dublin hackathon.</p>
           <div class="links"><a href="projects/mesengenic-ai/">See my part</a><a href="https://mesengenicai.lovable.app">Prototype</a></div>
           <ul class="tags"><li>PyTorch</li><li>FastAPI</li><li>Data pipelines</li></ul>
         </div>
@@ -235,17 +248,8 @@
         <div class="when">May – Jul 2026</div>
         <div>
           <h3>Sustainability Consulting Intern <span>· Scope 3 Peer Group</span></h3>
-          <p>Content and Tools Lead. Researched supplier engagement across complex value chains and turned it into a framework, a maturity model and decision-support tools for a peer group representing more than 3,000 organisations.</p>
+          <p>Content and Tools Lead. Researched how large companies get their suppliers to share emissions data, and turned it into a step-by-step framework and tools for a peer group representing more than 3,000 organisations.</p>
           <ul class="tags"><li>Scope 3</li><li>Supplier engagement</li><li>Data quality</li></ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Mar 2025 – Now</div>
-        <div>
-          <h3>Co-Founder, AI Automation <span>· Sivya</span></h3>
-          <p>Data reporting in Excel and Power BI, and AI automation builds, for 7 clients.</p>
-          <ul class="tags"><li>Power BI</li><li>AI automation</li></ul>
         </div>
       </div>
 
@@ -253,7 +257,7 @@
         <div class="when">Sep 2023 – Feb 2025</div>
         <div>
           <h3>Data Analyst, Reporting and Insights <span>· Amarya Business Consultancy</span></h3>
-          <p>Led a team of 5 on reporting for HDFC ERGO. Found the root cause of a recurring error and redesigned the process around it, cutting manual steps by 43%.</p>
+          <p>Led a team of 5 on reporting for HDFC ERGO, a major insurer. Found why a key report kept going wrong and rebuilt the process, cutting manual work by 43%.</p>
           <ul class="tags"><li>SQL</li><li>Excel</li><li>Stakeholder reporting</li></ul>
         </div>
       </div>
@@ -272,8 +276,8 @@
     <section id="contact">
       <h2 class="label">Contact</h2>
       <div class="cta">
-        <h2>Let's talk</h2>
-        <p>I'm looking to join a sustainability team in Ireland. If my work is relevant to yours, I'd be glad to hear from you.</p>
+        <h2>Say hello</h2>
+        <p>Whether it's about a role, a project or something you saw here, I'd be happy to talk.</p>
         <a class="btn" href="mailto:parvsharma238@gmail.com">parvsharma238@gmail.com</a>
       </div>
     </section>

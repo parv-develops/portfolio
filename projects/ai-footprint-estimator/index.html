@@ -17,6 +17,7 @@
   .mix input[type=range] { width: 100%; accent-color: var(--accent); }
   .mix output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 </style>
+<style>.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.tldr div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.tldr b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.tldr p{margin:0;font-size:15.5px}.tldr-cta{margin-top:16px}@media(max-width:820px){.tldr{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -36,6 +37,8 @@
     <div><b>Live tool</b><a href="https://ai-footprint-estimator.netlify.app">ai-footprint-estimator.netlify.app</a></div>
     <div><b>Code</b><a href="https://github.com/parv-develops/ai-footprint-estimator">GitHub repository</a></div>
   </div>
+  <div class="tldr"><div><b>The problem</b><p>Companies are rolling out AI fast, and boards are asking what it adds to the carbon footprint.</p></div><div><b>What I did</b><p>Built a calculator on the open-source EcoLogits method that turns a company's AI use into carbon, electricity and water, as an honest range.</p></div><div><b>The result</b><p>For a 300-person company, everyday AI use is about half a tonne of CO2e a year, and the choice of model can change that many times over.</p></div></div>
+  <p class="tldr-cta"><a class="btn" href="https://ai-footprint-estimator.netlify.app">Open the live tool</a></p>
 </div>
 
 <section><div class="wrap narrow">
