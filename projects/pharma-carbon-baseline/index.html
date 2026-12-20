@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon baseline for an Irish pharma distributor | Parv Sharma</title>
+<meta name="description" content="A source-cited carbon baseline and growth scenario for a fictional Irish pharma distributor, built from manufacturers' published product footprints.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; margin: 10px 0; }
+  .ctl label { font-weight: 600; font-size: 15px; }
+  .ctl output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .bars text { font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+<main>
+
+<div class="wrap case-head">
+  <div class="eyebrow">Featured project · Corporate carbon baseline</div>
+  <h1>Carbon baseline for an Irish pharma distributor</h1>
+  <p class="lede">An investor-facing carbon model for a Dublin and Galway distributor selling medicines made by Novartis, Novo Nordisk and Sanofi. It builds a 2026 baseline from the manufacturers' own published product footprints and SEAI factors, then shows how fast emissions grow with the business, and what one fleet decision would change.</p>
+  <div class="meta-row">
+    <div><b>Built</b>2026</div>
+    <div><b>Standards</b>GHG Protocol Scope 3 (Categories 1, 6 and 7)</div>
+    <div><b>Data</b>Manufacturer PCF and LCA studies, SEAI 2024 factors, EMA product information</div>
+    <div><b>Model</b><a href="downloads/pharma_distributor_carbon_model.xlsx">Excel workbook</a></div>
+  </div>
+  <p class="note" style="margin-top:28px">Irish Pharma Distributor Ltd is a fictional company with 85 staff and 45 field representatives. The product footprints are real, taken from the manufacturers' published studies.</p>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>The problem</h2>
+  <p>Investors increasingly ask distributors for a carbon baseline, but a distributor does not make the products it sells and the manufacturers' footprint studies do not split emissions into scopes. The question was how to build a credible, source-cited baseline for the risks investors care about most, business travel, staff commuting and the products themselves, without pretending to a precision the data does not have.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Product footprints</b>Enerzair Breezhaler (Novartis, 0.382 kg per 30-day unit), Ozempic FlexTouch (Novo Nordisk, 3.5 kg per treatment year) and Toujeo SoloStar (Sanofi, 9.27 kg per patient year) from each company's published study.</li>
+    <li><b>Classify honestly</b>The studies give no scope split, so product impacts are treated as Scope 3 Category 1 value-chain emissions, and the reasoning is written into the model.</li>
+    <li><b>Volumes</b>Annual volumes estimated per representative and scaled to 45 reps: 22,500 inhaler units, 9,000 Ozempic patient years and 13,500 Toujeo patients.</li>
+    <li><b>Field travel</b>45 reps driving 30,000 km a year in personal petrol cars with mileage expensed: Scope 3 Category 6, SEAI factor 0.17038 kg per km.</li>
+    <li><b>Commuting</b>15% of staff travelling weekly between Dublin and Galway by EV, petrol car or InterCity rail: Scope 3 Category 7.</li>
+    <li><b>Growth</b>Volumes grow 20% in 2027, then 40% a year in 2028 and 2029, to show the trajectory investors would see.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">419.7 t</div><div class="l">CO2e baseline, 2026</div></div>
+    <div class="kpi"><div class="v">55%</div><div class="l">of it is reps driving petrol cars</div></div>
+    <div class="kpi"><div class="v">76%</div><div class="l">of product emissions come from one insulin pen</div></div>
+    <div class="kpi"><div class="v">987.1 t</div><div class="l">by 2029 at the modelled growth, up 135%</div></div>
+  </div>
+  <div class="three">
+    <p><b>The car fleet is the lever.</b> Field travel is 230.0 t of the 419.7 t baseline, more than all three products together. It is also the part the distributor controls directly.</p>
+    <p><b>One product dominates.</b> Toujeo SoloStar carries 125.2 t of the 165.3 t product footprint, because each patient uses it every day of the year.</p>
+    <p><b>Growth outruns everything.</b> With no change in how the business operates, emissions more than double by 2029. That is the number an investor will ask about.</p>
+  </div>
+</div></section>
+
+<section class="no-print"><div class="wrap">
+  <h2>Try a scenario</h2>
+  <div class="panel">
+    <div class="two">
+      <div>
+        <div class="ctl"><label for="g1">Growth in 2027</label><output id="g1o"></output><input id="g1" type="range" min="0" max="60" step="5" value="20"></div>
+        <div class="ctl"><label for="g2">Growth a year in 2028 and 2029</label><output id="g2o"></output><input id="g2" type="range" min="0" max="60" step="5" value="40"></div>
+        <div class="ctl"><label for="ev">Rep cars switched to EV by 2029</label><output id="evo"></output><input id="ev" type="range" min="0" max="100" step="5" value="0"></div>
+        <p class="small muted">The EV switch ramps in evenly from 2027 and uses the SEAI electric vehicle factor of 0.05306 kg per km. This scenario is my addition on the site; the original model shows the growth case only.</p>
+      </div>
+      <div class="kpis" style="margin:0;align-content:start">
+        <div class="kpi"><div class="v" id="k29"></div><div class="l">t CO2e in 2029</div></div>
+        <div class="kpi"><div class="v" id="kch"></div><div class="l">change against 2026</div></div>
+        <div class="kpi"><div class="v" id="ksv"></div><div class="l">t CO2e avoided in 2029 by the EV switch</div></div>
+      </div>
+    </div>
+    <div class="legend" id="leg"></div>
+    <svg id="traj" class="chart bars" viewBox="0 0 1000 340" role="img" aria-label="Emissions by source and year"></svg>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Limits</h2>
+  <ul>
+    <li>This is a decision-support model for investor-prioritised risks, not a full Scope 1 to 3 inventory. Building energy, warehousing, inbound freight, waste and non-Irish operations are excluded.</li>
+    <li>Product volumes are estimates per representative, and growth rates are scenarios, not forecasts.</li>
+    <li>Each manufacturer's study uses its own boundary and functional unit, so the three product figures are not like-for-like.</li>
+  </ul>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="small">
+    <li>SEAI (2024) Emission Factors.</li>
+    <li>Novartis, Breezhaler carbon footprint case study (UK market).</li>
+    <li>Novo Nordisk, FlexTouch annual treatment PCF v1.1, September 2025.</li>
+    <li>Sanofi, Toujeo environmental LCA technical summary, April 2025.</li>
+    <li>European Medicines Agency product information for Enerzair Breezhaler, Ozempic and Toujeo.</li>
+  </ul>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+const tip = $("#tip");
+function showTip(e, h) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const fmt = (v, d = 1) => v.toLocaleString("en-IE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const BASE = { prod: 8595 + 31500 + 125158.5, reps: 230013, comm: 5369.672 + 17242.456 + 1795.4904 };
+const SER = [["prod","Products (Category 1)","#0e5a4a"],["reps","Rep field travel (Category 6)","#c7772e"],["comm","Commuting (Category 7)","#6b8fb5"]];
+$("#leg").innerHTML = SER.map(([k,n,c]) => `<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};vertical-align:-1px"></i> ${n}</span>`).join("");
+function run(){
+  const g1 = +$("#g1").value/100, g2 = +$("#g2").value/100, ev = +$("#ev").value/100;
+  $("#g1o").textContent = Math.round(g1*100) + "%"; $("#g2o").textContent = Math.round(g2*100) + "%"; $("#evo").textContent = Math.round(ev*100) + "%";
+  const mult = [1, 1+g1, (1+g1)*(1+g2), (1+g1)*(1+g2)**2];
+  const evShare = [0, ev/3, 2*ev/3, ev], ratio = 0.05306/0.17038;
+  const rows = [2026,2027,2028,2029].map((y,i) => {
+    const repsNoEv = BASE.reps*mult[i]/1000;
+    const r = { y, prod: BASE.prod*mult[i]/1000, reps: repsNoEv*(1-evShare[i]+evShare[i]*ratio), comm: BASE.comm*mult[i]/1000 };
+    r.saved = repsNoEv - r.reps; r.total = r.prod + r.reps + r.comm; return r;
+  });
+  const last = rows[3];
+  $("#k29").textContent = fmt(last.total,1); const ch = last.total/rows[0].total-1;
+  $("#kch").textContent = (ch>=0?"+":"") + fmt(ch*100,0) + "%"; $("#ksv").textContent = fmt(last.saved,1);
+  const raw = Math.max(...rows.map(r => r.total)); const step = raw > 1000 ? 500 : raw > 500 ? 250 : 100; const max = Math.ceil(raw/step)*step;
+  const L = 60, B = 300, H = 280, bw = 120, gap = (1000-L-4*bw)/4, Y = v => B - v/max*H;
+  let s = ""; for (let t = 0; t <= max; t += step) s += `<line x1="${L}" x2="1000" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+  rows.forEach((r,i) => {
+    const x = L + gap/2 + i*(bw+gap); let acc = 0;
+    SER.forEach(([k,n,c],j) => {
+      const v = r[k], y0 = Y(acc+v), h = Math.max(Y(acc)-Y(acc+v)-2,0);
+      s += `<rect x="${x}" y="${y0}" width="${bw}" height="${h}" rx="${j==2?4:0}" fill="${c}" data-t="<b>${r.y}</b><br>${n}: ${fmt(v,1)} t"/>`; acc += v;
+    });
+    s += `<text class="lbl" x="${x+bw/2}" y="${Y(acc)-8}" text-anchor="middle">${fmt(r.total,1)} t</text><text x="${x+bw/2}" y="${B+20}" text-anchor="middle">${r.y}</text>`;
+  });
+  const svg = $("#traj"); svg.innerHTML = s;
+  svg.querySelectorAll("[data-t]").forEach(el => { el.addEventListener("mousemove", e => showTip(e, el.dataset.t)); el.addEventListener("mouseleave", hideTip); });
+}
+document.querySelectorAll("input[type=range]").forEach(i => i.addEventListener("input", run)); run();
+
+</script>
+</body>
+</html>

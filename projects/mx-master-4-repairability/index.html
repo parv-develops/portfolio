@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing for a Grade: MX Master 4 | Parv Sharma</title>
+<meta name="description" content="How the EU repairability score will grade Logitech's MX Master 4, and what it means for carbon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; margin: 10px 0; }
+  .ctl label { font-weight: 600; font-size: 15px; }
+  .ctl output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .bars text { font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+<main>
+
+<div class="wrap case-head">
+  <div class="eyebrow">Featured project · Product sustainability and EU ecodesign</div>
+  <h1>Designing for a Grade: MX Master 4</h1>
+  <p class="lede">The EU is bringing a repairability score to electronics from 2027. I scored Logitech's flagship mouse against the closest grid in force today and found that the same product earns 6.9 or 4.4 out of 10 depending only on which parts the law names as priority spares. Then I worked out what that means for carbon.</p>
+  <div class="meta-row">
+    <div><b>Built</b>Solo, August 2026</div>
+    <div><b>Method</b>French repairability index, ISO 14067 and ISO 14044 structure</div>
+    <div><b>Sources</b>Public material only: Logitech reports, iFixit, EU law, teardown footage</div>
+    <div><b>Report</b><a href="downloads/Parv_Sharma_MX_Master_4_case_study.pdf">12-page PDF</a></div>
+  </div>
+  <p class="note" style="margin-top:28px">Independent desk study from published sources. It uses no Logitech internal data, and every inferred figure is flagged as an assumption in the full report.</p>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>Why this matters now</h2>
+  <p>Logitech has printed a carbon number on its packaging since 2020 and covered its whole target portfolio by FY26. A second product-level number is on its way to the same box. Under the ESPR Working Plan adopted in April 2025, electronics are caught by a horizontal repairability score with indicative adoption in 2027, and a recyclability measure in 2029. Article 11 of the Battery Regulation applies from 18 February 2027.</p>
+  <p>The two numbers behave differently. A carbon footprint can still be improved after launch through materials, sourcing and supplier energy. A repairability grade is computed from design attributes, so it is largely settled the day the architecture freezes. That makes it a design input, not a reporting output.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How I did it</h2>
+  <ol class="steps">
+    <li><b>Pick a defensible grid</b>No grid exists for a mouse yet. The French index, mandatory since 2021, uses the same parameter families as the EU preparatory work.</li>
+    <li><b>Adapt it openly</b>Five documented adaptations, for example rebuilding the product-specific criterion around switch cycle rating, since a mouse runs firmware, not an operating system.</li>
+    <li><b>Score two cases</b>The priority parts list for mice is not set yet, so I scored an availability-led list (battery, feet, cable) and a failure-led list (switch assembly, battery, scroll encoder).</li>
+    <li><b>Trace the access path</b>From iFixit guides and teardown footage: six case screws, a spudger and two board screws reach the switch boards, with no adhesive and no soldering.</li>
+    <li><b>Split losses by owner</b>Which lost points belong to design, and which to the service and commercial teams.</li>
+    <li><b>Test the carbon case</b>A factor-based estimate of the switch module, cross-checked three ways, and a break-even rule for stocking spare parts.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">6.9 vs 4.4</div><div class="l">grade out of 10, same product, two parts lists</div></div>
+    <div class="kpi"><div class="v">31 of 56</div><div class="l">lost points come from two parameters, neither of them engineering</div></div>
+    <div class="kpi"><div class="v">57%</div><div class="l">less carbon per year of use if service life goes from 3 to 7 years</div></div>
+    <div class="kpi"><div class="v">~1.5%</div><div class="l">repair take-up at which stocking switch spares pays back in carbon</div></div>
+  </div>
+  <div class="panel">
+    <h3>Score by criterion, out of 20</h3>
+    <p class="small muted">Disassembly is strong in both cases. The gap sits in documentation, spare part availability and price, which depend on what is designated a service part, not on how the mouse is built.</p>
+    <div class="legend"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#0e5a4a;vertical-align:-1px"></i> Case A: availability-led list (grade 6.9)</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#c7772e;vertical-align:-1px"></i> Case B: failure-led list (grade 4.4)</span></div>
+    <svg id="crit" class="chart bars" viewBox="0 0 1000 330" role="img" aria-label="Scores by criterion for case A and case B"></svg>
+  </div>
+  <div class="three" style="margin-top:28px">
+    <p><b>The engineering is done.</b> The click switches sit on discrete, screw-retained boards linked by a flat flex cable. Every structural precondition for module-level repair is already there.</p>
+    <p><b>None of it reaches the user.</b> The switch module is not sold as a spare through any channel, and no published guide goes past the battery. Switch wear is the failure that most often ends a mouse's life.</p>
+    <p><b>My recommendation.</b> Designate the switch module a service part. No redesign or tooling change, but two things need testing first: screw boss strength in 54% recycled resin, and click feel after refitting.</p>
+  </div>
+</div></section>
+
+<section class="no-print"><div class="wrap">
+  <h2>Try the carbon logic</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Carbon per year of use</h3>
+      <p class="small muted">A per-unit footprint is blind to lifetime. The MX Master 4 is about 6.5 kg CO2e, derived from the published 7.78 kg for the MX Master 3S and the 16% cut Logitech reports.</p>
+      <div class="ctl"><label for="pf">Product footprint (kg CO2e)</label><output id="pfo"></output><input id="pf" type="range" min="3" max="12" step="0.1" value="6.5"></div>
+      <div class="ctl"><label for="yrs">Service life (years)</label><output id="yrso"></output><input id="yrs" type="range" min="1" max="10" step="1" value="7"></div>
+      <div class="kpis" style="margin:14px 0 0"><div class="kpi"><div class="v" id="ann"></div><div class="l">kg CO2e per year of use</div></div><div class="kpi"><div class="v" id="vs3"></div><div class="l">against a 3-year life</div></div></div>
+    </div>
+    <div class="panel">
+      <h3>Is a spare part worth stocking?</h3>
+      <p class="small muted">Spares are made whether or not they are used. Stocking pays back in carbon when the share of spares used in repairs is above part carbon divided by product carbon.</p>
+      <div class="ctl"><label for="pc">Part carbon (kg CO2e)</label><output id="pco"></output><input id="pc" type="range" min="0.02" max="1.5" step="0.01" value="0.10"></div>
+      <div class="ctl"><label for="pp">Product carbon (kg CO2e)</label><output id="ppo"></output><input id="pp" type="range" min="3" max="12" step="0.1" value="6.5"></div>
+      <div class="kpis" style="margin:14px 0 0"><div class="kpi"><div class="v" id="be"></div><div class="l">break-even repair take-up</div></div></div>
+      <p class="small muted" style="margin-top:10px">The switch module is estimated at 0.05 to 0.12 kg CO2e. Heavier, carbon-dense parts such as batteries need a much higher take-up, so the rule can be applied before a part is nominated.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Limits</h2>
+  <ul>
+    <li>The switch mounting comes from teardown footage, not a bill of materials. The central finding rests on it, and the report says so.</li>
+    <li>Sub-criterion scores are my judgements against a statutory grid, so the absolute grades are indicative. The gap between the two cases holds because both use identical assumptions.</li>
+    <li>The carbon figures are a factor-based estimate, not a verified LCA, and do not restate Logitech's DEKRA-reviewed figure. Component mass is the largest uncertainty.</li>
+    <li>The priority parts list for mice will be set in a delegated act that does not exist yet.</li>
+  </ul>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="small">
+    <li>European Commission, Ecodesign and Energy Labelling Working Plan 2025-2030, COM(2025) 187, 16 April 2025.</li>
+    <li>Regulation (EU) 2023/1542 on batteries, Article 11, applicable from 18 February 2027.</li>
+    <li>Indice de réparabilité, Ministère de la Transition Écologique, in force since 1 January 2021.</li>
+    <li>Logitech, FY26 Impact Highlights; Carbon Clarity methodology; MX Master 4 product and support pages.</li>
+    <li>iFixit guides 193900 and 193902; published teardown footage.</li>
+    <li>Published PCB carbon factors (iScience, 2026; Renewable and Sustainable Energy Reviews, 2023).</li>
+  </ul>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+const tip = $("#tip");
+function showTip(e, h) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const fmt = (v, d = 1) => v.toLocaleString("en-IE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const crit = [["Documentation",13,8],["Disassembly, tools, fasteners",17,15],["Spare parts availability",11,4],["Spare parts price",16,5],["Product-specific",12,12]];
+(function(){
+  const L = 230, W = 1000, R = 40, plot = W - L - R, X = v => L + v / 20 * plot, rowH = 60;
+  let s = [0,5,10,15,20].map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${crit.length*rowH}" stroke="var(--line)"/><text x="${X(t)}" y="${crit.length*rowH+18}" text-anchor="middle">${t}</text>`).join("");
+  crit.forEach(([n,a,b],i) => {
+    const y = i*rowH + 8;
+    s += `<text class="lbl" x="${L-12}" y="${y+24}" text-anchor="end">${n}</text>`;
+    [[a,"#0e5a4a","Case A"],[b,"#c7772e","Case B"]].forEach(([v,c,k],j) => {
+      const yy = y + j*22;
+      s += `<g data-t="<b>${n}</b><br>${k}: ${v} of 20"><rect x="${L}" y="${yy-2}" width="${plot}" height="24" fill="transparent"/><rect x="${L}" y="${yy}" width="${Math.max(X(v)-L,2)}" height="18" rx="4" fill="${c}"/><text x="${X(v)+6}" y="${yy+14}">${v}</text></g>`;
+    });
+  });
+  const svg = $("#crit"); svg.innerHTML = s;
+  svg.querySelectorAll("g[data-t]").forEach(g => { g.addEventListener("mousemove", e => showTip(e, g.dataset.t)); g.addEventListener("mouseleave", hideTip); });
+})();
+function calc(){
+  const pf = +$("#pf").value, y = +$("#yrs").value, pc = +$("#pc").value, pp = +$("#pp").value;
+  $("#pfo").textContent = fmt(pf,1); $("#yrso").textContent = y; $("#pco").textContent = fmt(pc,2); $("#ppo").textContent = fmt(pp,1);
+  $("#ann").textContent = fmt(pf/y,2);
+  const d = (pf/y)/(pf/3) - 1; $("#vs3").textContent = (d<=0?"":"+") + fmt(d*100,0) + "%";
+  $("#be").textContent = fmt(pc/pp*100,1) + "%";
+}
+document.querySelectorAll("input[type=range]").forEach(i => i.addEventListener("input", calc)); calc();
+
+</script>
+</body>
+</html>

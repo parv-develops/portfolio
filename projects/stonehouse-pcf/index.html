@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonehouse product and packaging footprint | Parv Sharma</title>
+<meta name="description" content="Scope 3 packaging and product carbon footprint model for Stonehouse Marketing's own-brand range.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; margin: 10px 0; }
+  .ctl label { font-weight: 600; font-size: 15px; }
+  .ctl output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .bars text { font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../">Parv Sharma</a>
+  <nav class="nav"><a href="../../#work">Work</a><a href="../../#about">About</a><a class="btn" href="../../#contact">Get in touch</a></nav>
+</div></header>
+<main>
+
+<div class="wrap case-head">
+  <div class="eyebrow">More work · MSc capstone with Stonehouse Marketing</div>
+  <h1>Product and packaging footprint for an Irish wholesaler</h1>
+  <p class="lede">Stonehouse Marketing supplies own-brand food and household products across Ireland under its Homestead and White Hat brands. With my teammate Tsai-Yuh Lin, I built a Scope 3 model of the packaging for 68 own-brand products and the product carbon footprint of 15 of them, checked it against the company's REPAK returns, and turned it into a web platform.</p>
+  <div class="meta-row">
+    <div><b>Built</b>With Tsai-Yuh Lin, 2026</div>
+    <div><b>Standards</b>ISO 14067, ISO 14064-1, GHG Protocol Scope 3 Category 1</div>
+    <div><b>Data</b>DEFRA 2025 factors, EXIOBASE 3.8.2, REPAK 2024</div>
+    <div><b>Live platform</b><a href="https://stonehousecarbonplatform.netlify.app/">Stonehouse Carbon Platform</a></div>
+  </div>
+</div>
+
+<section><div class="wrap narrow">
+  <h2>The problem</h2>
+  <p>Stonehouse's 2024 GHG report put packaging (Scope 3) at 764 tCO2e, but it had no view of which products or materials drove that number, and no product-level footprint to answer customer requests. The brief was a model the team could keep using: every input editable, every formula live, every assumption written down.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Packaging, component by component</b>Every primary, secondary and tertiary component for 68 products, weighted by annual cases sold and multiplied by DEFRA 2025 cradle-to-gate material factors.</li>
+    <li><b>Product footprints</b>For 15 deep-dive products, a spend-based PCF from EXIOBASE 3.8.2 Irish sector intensities, with each product mapped to its sector.</li>
+    <li><b>Validate</b>Modelled material mass and mix checked against Stonehouse's actual REPAK 2024 tonnage and its 2024 GHG report.</li>
+    <li><b>Test sensitivity</b>Wholesale prices were proxy estimates approved by the client, so every PCF is run at plus and minus 25%.</li>
+    <li><b>Explain PCF, EPD and LCA</b>A clear line between a product carbon footprint (ISO 14067), an EPD (EN 15804) and a full LCA (ISO 14040/44), so the client knows what each claim can support.</li>
+    <li><b>Platform</b>A web dashboard where the team can inspect any product and move the assumptions themselves.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">322.2 t</div><div class="l">packaging CO2e across 68 own-brand products</div></div>
+    <div class="kpi"><div class="v">620.1 t</div><div class="l">product plus packaging CO2e for the 15 deep-dive products</div></div>
+    <div class="kpi"><div class="v">44%</div><div class="l">of packaging emissions come from cardboard</div></div>
+    <div class="kpi"><div class="v">42%</div><div class="l">of the company's reported packaging emissions sit in these 68 products</div></div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Packaging emissions by material, 68 products</h3>
+      <p class="small muted">tCO2e. Hover a bar for the share.</p>
+      <svg id="mat" class="chart bars" viewBox="0 0 520 360" role="img" aria-label="Packaging emissions by material"></svg>
+    </div>
+    <div class="panel">
+      <h3>Does the model match reality?</h3>
+      <p class="small muted">Share of packaging mass by material: modelled own-brand range against Stonehouse's actual REPAK 2024 return.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Material</th><th class="num">Model</th><th class="num">REPAK 2024</th></tr></thead>
+        <tbody>
+          <tr><td>Paper and card</td><td class="num">72.3%</td><td class="num">66.2%</td></tr>
+          <tr><td>Plastic</td><td class="num">14.7%</td><td class="num">18.6%</td></tr>
+          <tr><td>Steel</td><td class="num">11.5%</td><td class="num">11.4%</td></tr>
+          <tr><td>Wood</td><td class="num">1.3%</td><td class="num">3.3%</td></tr>
+          <tr><td>Composite and aluminium</td><td class="num">0.2%</td><td class="num">0.5%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="margin-top:12px">The mix lines up closely, which is the check that matters: the 68 products are a subset of the full range, so the totals should be smaller (190.3 t modelled against 533 t reported) while the proportions agree.</p>
+    </div>
+  </div>
+  <div class="three" style="margin-top:28px">
+    <p><b>Hotspots are not where people look.</b> The biggest combined footprints in the deep-dive set are firelighters (131.1 t), vinyl gloves (107.9 t) and refuse sacks (78.4 t), not the food lines.</p>
+    <p><b>Cardboard is the packaging story.</b> 140.6 t of the 322.2 t, so supplier conversations on case weight and recycled content will move the most.</p>
+    <p><b>Price drives a spend-based PCF.</b> A 25% error in proxy prices moves the 15-product footprint from 353.5 t to 589.2 t, which is why supplier-specific data is the next step.</p>
+  </div>
+</div></section>
+
+<section class="no-print"><div class="wrap">
+  <div class="panel">
+    <h3>See how much the price assumption matters</h3>
+    <div class="ctl"><label for="px">Change in wholesale prices</label><output id="pxo"></output><input id="px" type="range" min="-25" max="25" step="5" value="0"></div>
+    <div class="kpis" style="margin:10px 0 0"><div class="kpi"><div class="v" id="pcf"></div><div class="l">t CO2e product footprint, 15 products</div></div><div class="kpi"><div class="v" id="comb"></div><div class="l">t CO2e with packaging (packaging does not depend on price)</div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Limits</h2>
+  <ul>
+    <li>Spend-based PCFs from EXIOBASE are screening estimates. They scale with price and use sector averages, not supplier-specific data.</li>
+    <li>Packaging covers cradle-to-gate material production only, not transport or end of life.</li>
+    <li>Product-level sales data belongs to Stonehouse and is not published here.</li>
+  </ul>
+  <h3 style="margin-top:28px">Sources</h3>
+  <ul class="small">
+    <li>DEFRA, UK Government GHG Conversion Factors 2025, Material use.</li>
+    <li>EXIOBASE 3.8.2 (IOT 2019, ixi), Ireland, AR5 GWP100.</li>
+    <li>REPAK 2024 member return and Stonehouse 2024 GHG report, provided by the client.</li>
+  </ul>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Parv Sharma · Sustainability data and carbon · Dublin</span>
+  <span><a href="../../">All projects</a></span>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+const tip = $("#tip");
+function showTip(e, h) { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const fmt = (v, d = 1) => v.toLocaleString("en-IE", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+const MAT = [["Cardboard",140.6],["Steel",62.87],["LDPE",41.43],["PET",26.09],["Paper",25.95],["PP",13.74],["HDPE",3.941],["Composite metal",3.709],["Composite plastic",1.81],["Composite paper",1.368],["Wood",0.68]];
+(function(){
+  const tot = MAT.reduce((a,b)=>a+b[1],0), L = 130, W = 520, R = 50, plot = W-L-R, rowH = 30, max = 150, X = v => L + v/max*plot;
+  let s = [0,50,100,150].map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${MAT.length*rowH}" stroke="var(--line)"/><text x="${X(t)}" y="${MAT.length*rowH+16}" text-anchor="middle">${t}</text>`).join("");
+  MAT.forEach(([n,v],i) => { const y = i*rowH+6;
+    s += `<g data-t="<b>${n}</b><br>${fmt(v,1)} t, ${fmt(v/tot*100,1)}% of packaging"><rect x="0" y="${y-4}" width="${W}" height="${rowH}" fill="transparent"/><text class="lbl" x="${L-10}" y="${y+14}" text-anchor="end">${n}</text><rect x="${L}" y="${y}" width="${Math.max(X(v)-L,2)}" height="18" rx="4" fill="#0e5a4a"/><text x="${X(v)+6}" y="${y+14}">${fmt(v,1)}</text></g>`; });
+  const svg = $("#mat"); svg.innerHTML = s;
+  svg.querySelectorAll("g[data-t]").forEach(g => { g.addEventListener("mousemove", e => showTip(e, g.dataset.t)); g.addEventListener("mouseleave", hideTip); });
+})();
+function px(){ const p = +$("#px").value; $("#pxo").textContent = (p>0?"+":"") + p + "%"; const v = 471.4*(1+p/100); $("#pcf").textContent = fmt(v,1); $("#comb").textContent = fmt(v+148.7,1); }
+$("#px").addEventListener("input", px); px();
+
+</script>
+</body>
+</html>
